@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Logo IF Animada — Campus Birigui</title>
+  <style>
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: white;
+      font-family: Arial, Helvetica, sans-serif;
+      color: #111;
+      text-align: center;
+    }
+
+    .page {
+      display: flex;
+      width: 100%;
+      min-height: 100vh;
+    }
+
+    /* Colunas laterais */
+    .col {
+      flex: 1;
+      padding: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #f0f0f0; /* Texto claro */
+      background: transparent; /* começa transparente */
+      opacity: 1; /* coluna sempre visível para animação da cor */
+    }
+
+    /* Animação de fundo das colunas */
+    .col.left { animation: bgSlideInLeft 1s forwards; animation-delay: 5s; }
+    .col.right { animation: bgSlideInRight 1s forwards; animation-delay: 6s; }
+
+    @keyframes bgSlideInLeft {
+      0% { background: transparent; }
+      100% { background: #008000; }
+    }
+
+    @keyframes bgSlideInRight {
+      0% { background: transparent; }
+      100% { background: #008000; }
+    }
+
+    /* Painel de texto com efeito de subir */
+    .panel {
+      max-width: 400px;
+      text-align: left;
+      opacity: 0; /* inicia invisível */
+      transform: translateY(30px); /* começa abaixo */
+      animation: slideUpText 4s forwards ease; /* animação para subir e aparecer */
+    }
+
+    /* delay do texto relativo à coluna */
+    .col.left .panel { animation-delay: 6s; } /* 1s depois do fundo */
+    .col.right .panel { animation-delay: 7s; }
+
+    @keyframes slideUpText {
+      0% { opacity: 1; transform: translateY(700px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+
+    .panel h3,
+    .panel p {
+      color: inherit;
+    }
+
+    .panel h3 {
+      margin-top: 0;
+      font-size: 1.4rem;
+    }
+
+    .panel p {
+      font-size: 1rem;
+      line-height: 1.4;
+      margin: 8px 0;
+    }
+
+    /* Centro */
+    .center {
+      flex: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .logo {
+      display: grid;
+      grid-template-columns: repeat(3, 60px);
+      grid-template-rows: repeat(4, 60px);
+      gap: 10px;
+      justify-content: center;
+      margin: 0 auto 20px;
+      position: relative;
+    }
+
+    .cell {
+      width: 60px;
+      height: 60px;
+      position: relative;
+    }
+
+    .square, .dot {
+      width: 100%;
+      height: 100%;
+      position: absolute;
+      opacity: 0;
+      transform: translate(0,0);
+      animation: mover 1s forwards;
+      animation-delay: var(--delay);
+    }
+
+    .square { background: #3A9D23; border-radius: 8px; }
+    .dot { background: #D62828; border-radius: 50%; }
+
+    @keyframes mover {
+      0% { opacity: 0; transform: translate(var(--x), var(--y)); }
+      100% { opacity: 1; transform: translate(0,0); }
+    }
+
+    /* Títulos e subtítulos */
+    .title {
+      font-size: 2rem;
+      font-weight: bold;
+      margin: 8px 0 0;
+      opacity: 0;
+      animation: fadeIn 1s forwards;
+      animation-delay: 2.2s;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    .campus {
+      font-size: 2rem;
+      font-weight: bold;
+      margin: 0;
+      color: #222;
+      opacity: 0;
+      animation: fadeIn 1s forwards;
+      animation-delay: 3s;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    .subtitle {
+      font-size: 1.2rem;
+      margin: 8px 0 0;
+      color: #444;
+      opacity: 0;
+      animation: fadeIn 1s forwards;
+      animation-delay: 3.9s;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    @keyframes fadeIn { to { opacity: 1; } }
+
+  </style>
+</head>
+<body>
+  <div class="page">
+    <!-- Coluna esquerda -->
+    <aside class="col left">
+      <div class="panel">
+        <h3>Cursos e Oportunidades</h3>
+        <h4>Técnico em Informática</h4>
+        <p>Curso voltado para o desenvolvimento de habilidades na área de tecnologia, incluindo programação, manutenção de computadores, redes e soluções digitais. Prepara o estudante para atuar de forma prática e eficiente em empresas, projetos ou serviços relacionados à informática.</p>
+        <h4>Técnico em Administração</h4>
+        <p>Formação que desenvolve competências em gestão, organização, planejamento e controle de processos. O aluno aprende a lidar com rotinas administrativas, finanças, recursos humanos e tomada de decisões, estando apto a atuar em diferentes setores organizacionais.</p>
+        <h4>Ensino Superior</h4>
+        <p>Proporcionam aprofundamento teórico e prático em diversas áreas do conhecimento, incentivando pesquisa, inovação e pensamento crítico. Preparam o estudante para atuar de forma estratégica, liderar projetos e propor soluções complexas para desafios profissionais e sociais.</p>
+      </div>
+    </aside>
+
+    <!-- Centro -->
+    <main class="center">
+      <div class="logo">
+        <div class="cell"><div class="dot" style="--delay:1.6s; --x:0; --y:-150px"></div></div>
+        <div class="cell"><div class="square" style="--delay:0s; --x:-150px; --y:0"></div></div>
+        <div class="cell"><div class="square" style="--delay:0.2s; --x:150px; --y:0"></div></div>
+
+        <div class="cell"><div class="square" style="--delay:0.4s; --x:-150px; --y:0"></div></div>
+        <div class="cell"><div class="square" style="--delay:0.6s; --x:0; --y:150px"></div></div>
+        <div class="cell"></div>
+
+        <div class="cell"><div class="square" style="--delay:0.8s; --x:-150px; --y:0"></div></div>
+        <div class="cell"><div class="square" style="--delay:1s; --x:0; --y:150px"></div></div>
+        <div class="cell"><div class="square" style="--delay:1.2s; --x:150px; --y:0"></div></div>
+
+        <div class="cell"><div class="square" style="--delay:1.4s; --x:0; --y:150px"></div></div>
+        <div class="cell"><div class="square" style="--delay:1.5s; --x:150px; --y:0"></div></div>
+        <div class="cell"></div>
+      </div>
+
+      <h1 class="title">Instituto Federal</h1>
+      <p class="campus">Campus Birigui</p>
+      <p class="subtitle">Educação pública, gratuita e de qualidade!</p>
+    </main>
+
+    <!-- Coluna direita -->
+    <aside class="col right">
+      <div class="panel">
+        <h3>O IFSP Campus Birigui</h3>
+        <p>O Campus Birigui do Instituto Federal de São Paulo (IFSP) oferece ensino de qualidade, integrando formação prática e teórica em diferentes áreas do conhecimento. Com foco no desenvolvimento técnico, científico e humanístico, o campus prepara os alunos para atuar de forma qualificada no mercado de trabalho e em projetos inovadores.</p>
+        <h4>Nosso Website</h4>
+        <p><a href="#">https://bri.ifsp.edu.br/</a></p>
+        <h4>Redes Sociais</h4>
+        <p><a href="#">Instagram</a></p>
+        <p><a href="#">Facebook</a></p>
+        <p><a href="#">Youtube</a></p>
+        <h4>Whatsapp e Local</h4>
+        <p>(18) 3643-1160</p>
+        <p>Rua Pedro Cavalo, 709 - Residencial Portal da Pérola II, Birigui - SP, 16201-407</p>
+      </div>
+    </aside>
+  </div>
+</body>
+</html>
